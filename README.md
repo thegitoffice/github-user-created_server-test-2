@@ -7,6 +7,12 @@ This application allows users to retrieve the account creation date of a GitHub 
 - Optional input field for token
 - Button to fetch and display the account creation date
 - Error handling for failed API requests
+- Caching of the last successful lookup in localStorage
+- Form repopulation on page load with the last successful lookup data
+
+## Round 2 Updates
+- Cached the last successful lookup in localStorage under "github-user-${seed}"
+- Repopulated the form with the cached data on page load
 
 ## Installation
 Simply open the `index.html` file in a web browser to run the application.

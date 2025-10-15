@@ -38,6 +38,15 @@
     </div>
 
     <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const lastLookup = localStorage.getItem("github-user-${seed}");
+            if (lastLookup) {
+                const { username, token } = JSON.parse(lastLookup);
+                document.querySelector("#username").value = username;
+                document.querySelector("#token").value = token;
+            }
+        });
+
         document.querySelector("#github-user-${seed}").addEventListener("submit", async function (event) {
             event.preventDefault();
             const username = document.querySelector("#username").value;
@@ -49,6 +58,8 @@
                 const userData = await response.json();
                 const createdAt = new Date(userData.created_at);
                 document.querySelector("#github-created-at").textContent = createdAt.toISOString().split('T')[0];
+
+                localStorage.setItem("github-user-${seed}", JSON.stringify({ username, token }));
             } catch (error) {
                 document.querySelector("#github-created-at").textContent = "Error fetching data";
             }
